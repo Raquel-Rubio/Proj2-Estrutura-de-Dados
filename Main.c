@@ -14,7 +14,6 @@ int main(){
 
     int loop = 1, seletor;
 
-    //Lista *L = CriaLista();
     Equipamento *Hash[47] = {NULL};
     Arv* Arvore = CriaArv();
 
@@ -37,13 +36,15 @@ int main(){
             switch(seletor){
 
             case 0:
-                printf("\n\n\t\tObrigado por usar nosso sistema\n\n");
-                //liberaArv(Arvore);
+                system("cls");
+                printf("\n\n\tObrigado por usar nosso sistema\n\n");
+                liberaArv(Arvore, Hash);
                 liberaTabela(Hash);
                 loop = 0;
                 break;
 
             case 1:
+                system("cls");
                 printf("\nCadastrar Equipamento\n\n");
 
                 Equipamento *aux = (Equipamento*)malloc(sizeof(Equipamento));
@@ -56,7 +57,7 @@ int main(){
                 }while(!ExisteEqui(Hash, chave, extra));
                 aux->dados.CodEqui = extra;
 
-                printf("\nPor favor, insira o Nome do Equipamento:   ");
+                printf("\nInsira o Nome do Equipamento:   ");
                 for(i=0; i<10; ){
                     h = PegarCaracter(1);
                     if(h=='\0'){
@@ -68,17 +69,24 @@ int main(){
                 for(; i<11; i++){
                     aux->dados.NomeEqui[i] = '\0';
                 }
-                printf("\n\tNome do Equipamento informado: %s\n", aux->dados.NomeEqui);
                 inserirEqui(Hash, chave, aux->dados);
+                printf("\n");
                 ImprimeEqui(Hash, extra);
                 free(aux);
+
+                printf("\n");
+                system("pause");
+                system("cls");
                 break;
 
             case 2:
+                system("cls");
                 printf("\nRegistrar Incidentes\n");
                 int caso2, temp2, chave2;
                 if(HashVazia(Hash)){
                     printf("Não existem Equipamentos registrados nesse sistema\n");
+                    system("pause");
+                    system("cls");
                     break;
                 }
                 NoArv *aux2 = (NoArv*)malloc(sizeof(NoArv));
@@ -103,14 +111,18 @@ int main(){
                 free(aux2);
                 printf("\n\n");
                 system("pause");
+                system("cls");
                 break;
 
             case 3:
+                system("cls");
                 printf("\nConsultar um Equipamento");
 
                 int cod, chave3;
                 if(HashVazia(Hash)){
-                    printf("Não existem Equipamentos registrados nesse sistema");
+                    printf("\nNão existem Equipamentos registrados nesse sistema");
+                    system("pause");
+                    system("cls");
                     break;
                 }
                 printf("\nInforme o código do Equipamento: ");
@@ -118,18 +130,28 @@ int main(){
                 cod = VerificaID();
                 chave3 = CalculaChave(cod);
                 }while(ExisteEqui(Hash, chave3, cod));
-
-                ImprimeEqui(Hash, cod);
+                printf("\n");
                 system("pause");
+                system("cls");
                 break;
 
             case 4:
+                system("cls");
                 printf("\nImprimir todos os incidentes em ordem crescente\n");
                 ImprimirArv(Arvore->raiz);
+                printf("\n\n");
                 system("pause");
+                system("cls");
                 break;
 
             case 5:
+                system("cls");
+                if(ArvVazia(Arvore)){
+                    printf("\nNão existem Incidentes registrados nesse sistema\n");
+                    system("pause");
+                    system("cls");
+                    break;
+                }
                 printf("\nApagar um incidente");
                 int InciID;
 
@@ -142,11 +164,15 @@ int main(){
 
 
                 system("pause");
+                system("cls");
                 break;
 
             case 6:
+                system("cls");
                 if(HashVazia(Hash)){
-                    printf("Não existem Equipamentos registrados nesse sistema\n");
+                    printf("\nNão existem Equipamentos registrados nesse sistema\n");
+                    system("pause");
+                    system("cls");
                     break;
                 }
                 int chave6, caso6;
@@ -156,8 +182,9 @@ int main(){
                 }while(ExisteEqui(Hash, chave6, caso6));
 
                 RemoveEqui(Hash, chave6, caso6, Arvore);
-
+                printf("\n");
                 system("pause");
+                system("cls");
                 break;
             }
 

@@ -19,7 +19,7 @@ typedef struct lista{
 typedef struct dadosEqui{
     int CodEqui;
     char NomeEqui[11];
-    Lista *IL; //lista de incidentes
+    Lista *IL;
 }DadosEqui;
 
 typedef struct equipamento{
@@ -28,9 +28,7 @@ typedef struct equipamento{
 }Equipamento;
 
 struct arvore* RemovInci(Arv *a, int numID, Equipamento *E[]);
-//Função Hash - MULTIPLICAÇÃO
 
-//   47*((codEqui * 0,618)%1) -> achar o menor inteiro do valor obtido
 int CalculaChave (int cod){
 
     float chave = (cod*0.618);
@@ -59,7 +57,6 @@ void TiraInciEqui(Lista *l, int codigoInci){
     } else {
         anterior->prox = aux->prox;
     }
-    
     free(aux);
 }
 
@@ -82,7 +79,7 @@ void liberaLista (Lista* l){
     free(l);
 }
 
-void liberaTabela (Equipamento* E[]){ //livera tabela e a lista de incidentes dentro de cada equi
+void liberaTabela (Equipamento* E[]){
     Equipamento *aux;
     for(int i=0; i<M; i++){
         while(E[i]!=NULL){
@@ -103,7 +100,6 @@ void ColocaInciEqui (Lista *Lis, int codInci){
     }else{
         NoLista *auxColoca = Lis->inicio;
         while(auxColoca->prox != NULL){
-                printf("\nAndou 1 pra frente");
             auxColoca = auxColoca->prox;
         }
         auxColoca->prox=novo;
@@ -130,7 +126,7 @@ void inserirEqui (Equipamento *tabela[], int chave, DadosEqui infos){
 }
 
 void ImprimeLista(Lista *l){
-    printf("\n\nImprimir Lista Incidentes\n");
+    printf("\n\nImprimir Lista Incidentes");
     NoLista* aux;
     aux = l->inicio;
     if (aux==NULL){
@@ -145,7 +141,7 @@ void ImprimeLista(Lista *l){
 }
 
 void ImprimePorCod (DadosEqui infos){
- printf("\n\nImprime dados do Equipamento");
+ printf("\nImprime dados do Equipamento");
  printf("\nCódigo do Equipamento: %d", infos.CodEqui);
  printf("\nNome do Equipamento: %s", infos.NomeEqui);
  ImprimeLista(infos.IL);
@@ -172,42 +168,35 @@ int ExisteEqui (Equipamento *E[], int chave, int cod){
         }
         aux = aux->prox;
     }
-    printf("\nNão existe um equipamento com esse código\n");
+    printf("\nCódigo não está associado a nenhum equipamento\n");
     return 1;
 }
 
 void InserirInciEqui(Equipamento *E[], int codEqui, int codInci){
-    printf("\nentrou no InserirINCIEqui");
     int chave = CalculaChave(codEqui);
     Equipamento *colocador = E[chave];
-    printf("\nCalculou chave %d, e achou o lugar na tabela", chave);
     while(colocador!=NULL){
-            printf("\nEntrou no while do colocador");
         if(colocador->dados.CodEqui == codEqui){
            ColocaInciEqui(colocador->dados.IL, codInci);
         }
         colocador = colocador->prox;
     }
-    printf("\nVoltou para o inserir incidente equi");
     ImprimeEqui(E, codEqui);
 }
 
 void ApagaInciEqui(Equipamento *E[], int codEqui, int codInci){
     int chave = CalculaChave(codEqui);
     Equipamento *aux = E[chave];
-    printf("\nDentro do ApagaInciEqui, fora do while");
     while(aux!=NULL && aux->dados.CodEqui != codEqui){
         aux = aux->prox;
     }
     if(aux!=NULL && aux->dados.CodEqui == codEqui){
-        printf("\nLogo em cima do TiraInciEqui");
         TiraInciEqui(aux->dados.IL, codInci);
     }
 }
 
 void ListaRemo (Lista* l, Arv *a, Equipamento *H[]){
     while(l->inicio!=NULL){
-        printf("\nDentro do while do listaRemo");
         RemovInci(a, l->inicio->ID, H);
     }
     free(l);
@@ -225,7 +214,6 @@ int RemoveEqui(Equipamento *tab[],int chave, int cod, Arv *a){
     if(p == NULL){
         return 0;
     }
-    printf("\nLogo antes de entrar no ListaRemo");
     ListaRemo(p->dados.IL, a, tab);
     if(ant  == NULL){
         tab[chave] = p->prox;
