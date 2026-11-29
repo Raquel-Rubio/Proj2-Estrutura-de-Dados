@@ -38,7 +38,7 @@ int main(){
 
             case 0:
                 printf("\n\n\t\tObrigado por usar nosso sistema\n\n");
-                //liberaArv(Arvore);
+                liberaArv(Arvore, Hash);
                 liberaTabela(Hash);
                 loop = 0;
                 break;
