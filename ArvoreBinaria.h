@@ -159,6 +159,21 @@ void ImprimirInci (NoArv *no, int numID) {
     }
 }
 
+void ImprInciEqui (Equipamento *E[], int codEqui, NoArv *no){
+    int chave = CalculaChave(codEqui);
+    Equipamento *aux = E[chave];
+    while (aux != NULL && aux->dados.CodEqui != codEqui){
+        aux = aux->prox;
+    }
+    if(aux != NULL && aux->dados.CodEqui == codEqui){
+        NoLista *n = aux->dados.IL->inicio;
+        while(n != NULL){
+            ImprimirInci(no, n->ID);
+                n=n->prox;
+        }
+    }
+}
+
 int ExisteInci(NoArv *no, int cod) {
     while(no!=NULL){
         if(no->info.NumIden == cod){
