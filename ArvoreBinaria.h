@@ -87,7 +87,6 @@ void InsereInci(Arv *a, Incidente incidente){
         a->raiz = Aux_insere(a->raiz, incidente);
 }
 
-
 NoArv* aux_RemovInci(NoArv *pai, int numID, Equipamento *E[]) {
     if (pai == NULL) {
         printf("\n \n nó encontrado na árvore");
@@ -134,13 +133,11 @@ NoArv* aux_RemovInci(NoArv *pai, int numID, Equipamento *E[]) {
 }
 
 Arv* RemovInci(Arv *a, int numID, Equipamento *E[]){
-        NoArv *aux = a->raiz;
-    if (aux->info.NumIden == numID && aux->dir == NULL && aux->esq == NULL){
-        ApagaInciEqui(E, aux->info.CodEqui, aux->info.NumIden);
-        free(aux);
-        free(a);
-        return NULL;
+    NoArv *aux = a->raiz;
+    if (aux == NULL || a==NULL){
+        return a;
     }
+    printf("\nantes de entrar no aux_RemovInc");
     a->raiz = aux_RemovInci(a->raiz, numID, E);
     return a;
 }
