@@ -59,7 +59,7 @@ void TiraInciEqui(Lista *l, int codigoInci){
     } else {
         anterior->prox = aux->prox;
     }
-    printf("\nFim do TiraInciEqui");
+    
     free(aux);
 }
 
