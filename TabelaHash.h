@@ -1,8 +1,11 @@
 #ifndef TABELAHASH_H_INCLUDED
 #define TABELAHASH_H_INCLUDED
-#include"ArvoreBinaria.h"
+#include "ArvoreBinaria.h"
 #define A (0.618)
 #define M 47
+
+typedef struct incidente Incidente;
+typedef struct arvore Arv;
 
 typedef struct noLista{
     int ID;
@@ -24,6 +27,7 @@ typedef struct equipamento{
     struct equipamento *prox;
 }Equipamento;
 
+struct arvore* RemovInci(Arv *a, int numID, Equipamento *E[]);
 //Função Hash - MULTIPLICAÇÃO
 
 //   47*((codEqui * 0,618)%1) -> achar o menor inteiro do valor obtido
@@ -125,11 +129,6 @@ void inserirEqui (Equipamento *tabela[], int chave, DadosEqui infos){
     }
 }
 
-void buscaEqui(Equipamento *tabela, int cod){
-
-}
-
-
 void ImprimeLista(Lista *l){
     printf("\n\nImprimir Lista Incidentes\n");
     NoLista* aux;
@@ -196,18 +195,25 @@ void InserirInciEqui(Equipamento *E[], int codEqui, int codInci){
 void ApagaInciEqui(Equipamento *E[], int codEqui, int codInci){
     int chave = CalculaChave(codEqui);
     Equipamento *aux = E[chave];
-
-    while(aux!=NULL){
-        if(aux->dados.CodEqui == codEqui){
-           TiraInciEqui(aux->dados.IL, codInci);
-        }
+    printf("\nDentro do ApagaInciEqui, fora do while");
+    while(aux!=NULL && aux->dados.CodEqui != codEqui){
         aux = aux->prox;
+    }
+    if(aux!=NULL && aux->dados.CodEqui == codEqui){
+        printf("\nLogo em cima do TiraInciEqui");
+        TiraInciEqui(aux->dados.IL, codInci);
     }
 }
 
+void ListaRemo (Lista* l, Arv *a, Equipamento *H[]){
+    while(l->inicio!=NULL){
+        printf("\nDentro do while do listaRemo");
+        RemovInci(a, l->inicio->ID, H);
+    }
+    free(l);
+}
 
-int RemoveEqui(Equipamento *tab[], int cod){
-    int chave = CalculaChave(cod);
+int RemoveEqui(Equipamento *tab[],int chave, int cod, Arv *a){
     Equipamento *p = tab[chave];
     Equipamento *ant = NULL;
 
@@ -215,16 +221,17 @@ int RemoveEqui(Equipamento *tab[], int cod){
         ant = p;
         p = p->prox;
     }
+
     if(p == NULL){
         return 0;
     }
+    printf("\nLogo antes de entrar no ListaRemo");
+    ListaRemo(p->dados.IL, a, tab);
     if(ant  == NULL){
         tab[chave] = p->prox;
     } else {
         ant->prox = p->prox;
     }
-
-    liberaLista(p->dados.IL);
     free(p);
     return 1;
 }
