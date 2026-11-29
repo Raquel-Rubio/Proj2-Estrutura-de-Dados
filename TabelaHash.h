@@ -129,7 +129,7 @@ void inserirEqui (Equipamento *tabela[], int chave, DadosEqui infos){
     }
 }
 
-void ImprimeLista(Lista *l){
+void ImprimeLista(Arv *a,Lista *l){
     printf("\n\nImprimir Lista Incidentes\n");
     NoLista* aux;
     aux = l->inicio;
@@ -144,19 +144,19 @@ void ImprimeLista(Lista *l){
     }
 }
 
-void ImprimePorCod (DadosEqui infos){
+void ImprimePorCod (Arv *a,DadosEqui infos){
  printf("\n\nImprime dados do Equipamento");
  printf("\nCódigo do Equipamento: %d", infos.CodEqui);
  printf("\nNome do Equipamento: %s", infos.NomeEqui);
  ImprimeLista(infos.IL);
 }
 
-void ImprimeEqui (Equipamento *E[], int cod){
+void ImprimeEqui (Arv *a, Equipamento *E[], int cod){
     int chave = CalculaChave(cod);
     Equipamento *aux = E[chave];
     while(aux != NULL){
         if(aux->dados.CodEqui == cod){
-            ImprimePorCod(aux->dados);
+            ImprimePorCod(a, aux->dados);
         }
         aux = aux->prox;
     }
@@ -166,8 +166,8 @@ int ExisteEqui (Equipamento *E[], int chave, int cod){
     Equipamento *aux = E[chave];
     while(aux != NULL){
         if(aux->dados.CodEqui == cod){
-            printf("\nExiste um equipamento com esse código\n");
-            ImprimePorCod(aux->dados);
+            // printf("\nExiste um equipamento com esse código\n");
+            // ImprimePorCod(a, aux->dados);
             return 0;
         }
         aux = aux->prox;

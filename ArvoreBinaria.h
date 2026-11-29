@@ -142,7 +142,8 @@ Arv* RemovInci(Arv *a, int numID, Equipamento *E[]){
     return a;
 }
 
-NoArv *BuscarArv (NoArv *no, int numID){
+void ImprimirInci (NoArv *no, int numID) {
+    NoArv *no == 
     while(no != NULL && numID != no->info.NumIden){
         if(numID < no->info.NumIden){
             no = no->esq;
@@ -150,11 +151,7 @@ NoArv *BuscarArv (NoArv *no, int numID){
             no = no->dir;
         }
     }
-    return no;
-}
 
-void ImprimirInci (NoArv *no, int numID) {
-    no = BuscarArv(no, numID);
     if (no != NULL) {
         printf("\nID: %d", no->info.NumIden);
         printf("\nCódigo: %d", no->info.CodEqui);
