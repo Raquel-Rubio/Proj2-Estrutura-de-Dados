@@ -199,19 +199,16 @@ void ApagaInciEqui(Equipamento *E[], int codEqui, int codInci){
     while(aux!=NULL && aux->dados.CodEqui != codEqui){
         aux = aux->prox;
     }
-    if(aux->dados.CodEqui == codEqui){
+    if(aux!=NULL && aux->dados.CodEqui == codEqui){
         printf("\nLogo em cima do TiraInciEqui");
         TiraInciEqui(aux->dados.IL, codInci);
     }
 }
 
 void ListaRemo (Lista* l, Arv *a, Equipamento *H[]){
-    NoLista *aux;
     while(l->inicio!=NULL){
-        aux = l->inicio;
-        l->inicio = l->inicio->prox;
         printf("\nDentro do while do listaRemo");
-        a = RemovInci(a, aux->ID, H);
+        RemovInci(a, l->inicio->ID, H);
     }
     free(l);
 }
@@ -220,16 +217,16 @@ int RemoveEqui(Equipamento *tab[],int chave, int cod, Arv *a){
     Equipamento *p = tab[chave];
     Equipamento *ant = NULL;
 
-    printf("\nLogo antes de entrar no ListaRemo");
-    ListaRemo(tab[chave]->dados.IL, a, tab);
-
     while(p != NULL && p->dados.CodEqui != cod){
         ant = p;
         p = p->prox;
     }
+
     if(p == NULL){
         return 0;
     }
+    printf("\nLogo antes de entrar no ListaRemo");
+    ListaRemo(p->dados.IL, a, tab);
     if(ant  == NULL){
         tab[chave] = p->prox;
     } else {
