@@ -181,4 +181,11 @@ int ExisteInci(NoArv *no, int cod) {
     return 0;
 }
 
+void liberaArv(Arv *a, Equipamento *E[]){
+    while (a->raiz!= NULL){
+        RemovInci(a, a->raiz->info.NumIden,E);
+    } 
+    free(a);
+}
+
 #endif // ARVOREBINARIA_H_INCLUDED
