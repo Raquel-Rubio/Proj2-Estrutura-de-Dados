@@ -153,4 +153,15 @@ NoArv *BuscarArv (NoArv *no, int numID){
     return no;
 }
 
+void ImprimirInci (NoArv *no, int numID) {
+    no = BuscarArv(no, numID);
+    if (no != NULL) {
+        printf("\nID: %d", no->info.NumIden);
+        printf("\nCódigo: %d", no->info.CodEqui);
+        printf("\nGravidade: %d", no->info.Grave);
+    } else {
+        printf("\nO incidente não existe.");
+    }
+}
+
 #endif // ARVOREBINARIA_H_INCLUDED
