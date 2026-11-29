@@ -38,7 +38,7 @@ NoArv *criar_no_abb(Incidente dados) {
     return novo;
 }
 
-void percorrer_in_order(NoArv *no) {
+void percInorder(NoArv *no) {
     if (no != NULL) {
         percorrer_in_order(no->esq);
         printf("ID: %d | Equipamento: %d | Gravidade: %d\n",
