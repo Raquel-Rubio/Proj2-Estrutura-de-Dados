@@ -71,7 +71,7 @@ int main(){
                 }
                 inserirEqui(Hash, chave, aux->dados);
                 printf("\n");
-                ImprimeEqui(Hash, extra);
+                ImprimeEqui(Hash, extra, Arvore);
                 free(aux);
 
                 printf("\n");
@@ -106,7 +106,7 @@ int main(){
 
                 InsereInci(Arvore, aux2->info);
                 ImprimirFolha(aux2->info);
-                InserirInciEqui(Hash, caso2, temp2);
+                InserirInciEqui(Hash, caso2, temp2, Arvore);
 
                 free(aux2);
                 printf("\n\n");
@@ -125,11 +125,12 @@ int main(){
                     system("cls");
                     break;
                 }
-                printf("\nInforme o código do Equipamento: ");
                 do{
                 cod = VerificaID();
                 chave3 = CalculaChave(cod);
                 }while(ExisteEqui(Hash, chave3, cod));
+
+                ImprimeEqui(Hash, cod, Arvore);
                 printf("\n");
                 system("pause");
                 system("cls");

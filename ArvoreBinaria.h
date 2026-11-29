@@ -148,8 +148,8 @@ NoArv *BuscarArv (NoArv *no, int numID){
     return no;
 }
 
-void ImprimirInci (NoArv *no, int numID) {
-    no = BuscarArv(no, numID);
+void ImprimirInci (Arv* a, int numID) {
+    NoArv *no = BuscarArv(a->raiz, numID);
     if (no != NULL) {
         printf("\nID: %d", no->info.NumIden);
         printf("\nGravidade: %d", no->info.Grave);
