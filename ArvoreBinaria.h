@@ -135,12 +135,7 @@ NoArv* aux_RemovInci(NoArv *pai, int numID, Equipamento *E[]) {
 
 Arv* RemovInci(Arv *a, int numID, Equipamento *E[]){
         NoArv *aux = a->raiz;
-    if (aux->info.NumIden == numID && aux->dir == NULL && aux->esq == NULL){
-        ApagaInciEqui(E, aux->info.CodEqui, aux->info.NumIden);
-        free(aux);
-        free(a);
-        return NULL;
-    }
+
     a->raiz = aux_RemovInci(a->raiz, numID, E);
     return a;
 }
@@ -182,6 +177,13 @@ int ExisteInci(NoArv *no, int cod) {
         }
     }
     return 0;
+}
+
+void liberaArv(Arv *a, Equipamento *E[]){
+    while (a->raiz!= NULL){
+        RemovInci(a, a->raiz->info.NumIden,E);
+    } 
+    free(a);
 }
 
 #endif // ARVOREBINARIA_H_INCLUDED
