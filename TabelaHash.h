@@ -55,7 +55,7 @@ void TiraInciEqui(Lista *l, int codigoInci){
     } else {
         anterior->prox = aux->prox;
     }
-
+    
     free(aux);
 }
 
@@ -203,7 +203,6 @@ void ApagaInciEqui(Equipamento *E[], int codEqui, int codInci){
         }
         aux = aux->prox;
     }
-    ImprimePorCod(aux->dados);
 }
 
 
