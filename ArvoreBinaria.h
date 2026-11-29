@@ -40,10 +40,10 @@ NoArv *criar_no_abb(Incidente dados) {
 
 void percInorder(NoArv *no) {
     if (no != NULL) {
-        percorrer_in_order(no->esq);
+        percInorder(no->esq);
         printf("ID: %d | Equipamento: %d | Gravidade: %d\n",
                no->info.NumIden, no->info.CodEqui, no->info.Grave);
-        percorrer_in_order(no->dir);
+       percInorder(no->dir);
     }
 }
 
