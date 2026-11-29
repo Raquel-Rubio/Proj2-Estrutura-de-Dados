@@ -130,6 +130,9 @@ int main(){
                 cod = VerificaID();
                 chave3 = CalculaChave(cod);
                 }while(ExisteEqui(Hash, chave3, cod));
+
+                ImprInciEqui(Hash, cod, Arvore->raiz);
+
                 printf("\n");
                 system("pause");
                 system("cls");
