@@ -45,7 +45,6 @@ NoArv* Aux_insere(NoArv *no, Incidente incidente){
     novo->info = incidente;
     novo->dir = NULL;
     novo->esq = NULL;
-printf("\nfez");
     if(no == NULL){
         return novo;
     }
@@ -74,7 +73,6 @@ printf("\nfez");
                 }
                 else{
                     flag = 1;
-                    printf("Nao era pra vc estar aquii");
                     free(novo);
                 }
             }
@@ -137,7 +135,6 @@ Arv* RemovInci(Arv *a, int numID, Equipamento *E[]){
     if (aux == NULL || a==NULL){
         return a;
     }
-    printf("\nantes de entrar no aux_RemovInc");
     a->raiz = aux_RemovInci(a->raiz, numID, E);
     return a;
 }
@@ -184,8 +181,15 @@ int ExisteInci(NoArv *no, int cod) {
 void liberaArv(Arv *a, Equipamento *E[]){
     while (a->raiz!= NULL){
         RemovInci(a, a->raiz->info.NumIden,E);
-    } 
+    }
     free(a);
+}
+
+int ArvVazia(Arv *a){
+    if(a->raiz==NULL){
+        return 1;
+    }
+    return 0;
 }
 
 #endif // ARVOREBINARIA_H_INCLUDED

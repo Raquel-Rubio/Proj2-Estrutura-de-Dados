@@ -1,6 +1,6 @@
 #ifndef EXTRA_H_INCLUDED
 #define EXTRA_H_INCLUDED
-
+#include<windows.h>
 void limpando_buffer() {
     int c;
     while ((c = getchar()) != '\n' && c != EOF);
@@ -31,12 +31,12 @@ int VerificaGrav(){
 }
 
 
-char PegarCaracter(){ //aceita letras e numeros, na teoria
+char PegarCaracter(){
     int voltaChar=0;
     char c;
         while(voltaChar == 0){
             if(c==13){
-                return '\0'; //lembrar de colocar na main o "if(_=='\0')" tem que sair
+                return '\0';
             }
             else{
             c = getch();
@@ -62,7 +62,7 @@ char PegarUMInteiro(){
 
 }
 
-char PegarLetra(){ //nao aceita espaço
+char PegarLetra(){
     int voltaChar=0;
     char c;
     while(voltaChar == 0){
@@ -103,7 +103,7 @@ int VerificaNumIdem(){
 int VerificaPriori(){
     int verif;
     do{
-        printf("\n\nPor favor insira o nível de Prioridade (1 a 3):   ");
+        printf("\nInsira o nível de Prioridade (1 a 3):   ");
         verif = PegarInteiros();
         limpando_buffer();
     }while(verif<1 || verif>3);
