@@ -101,7 +101,7 @@ int main(){
                 InserirInciEqui(Hash, caso2, temp2);
 
                 free(aux2);
-                printf("\n");
+                printf("\n\n");
                 system("pause");
                 break;
 
@@ -135,7 +135,7 @@ int main(){
 
                 do{
                     InciID = VerificaNumIdem();
-                }while(ExisteInci(Arvore->raiz, InciID));
+                }while(!ExisteInci(Arvore->raiz, InciID));
 
                 Arvore = RemovInci(Arvore, InciID, Hash);
 
@@ -145,7 +145,17 @@ int main(){
                 break;
 
             case 6:
+                if(HashVazia(Hash)){
+                    printf("Não existem Equipamentos registrados nesse sistema\n");
+                    break;
+                }
+                int chave6, caso6;
+                do{
+                caso6 = VerificaID();
+                chave6 = CalculaChave(caso6);
+                }while(ExisteEqui(Hash, chave6, caso6));
 
+                RemoveEqui(Hash, chave6, caso6, Arvore);
 
                 system("pause");
                 break;
