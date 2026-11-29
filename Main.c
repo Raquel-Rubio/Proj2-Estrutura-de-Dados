@@ -135,7 +135,7 @@ int main(){
 
                 do{
                     InciID = VerificaNumIdem();
-                }while(ExisteInci(Arvore->raiz, InciID));
+                }while(!ExisteInci(Arvore->raiz, InciID));
 
                 Arvore = RemovInci(Arvore, InciID, Hash);
 
