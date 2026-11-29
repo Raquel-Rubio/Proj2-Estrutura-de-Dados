@@ -98,10 +98,10 @@ int main(){
 
                 InsereInci(Arvore, aux2->info);
                 ImprimirFolha(aux2->info);
-                printf("\nVoltou pra main");
                 InserirInciEqui(Hash, caso2, temp2);
 
                 free(aux2);
+                printf("\n");
                 system("pause");
                 break;
 

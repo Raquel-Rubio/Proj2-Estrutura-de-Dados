@@ -90,19 +90,20 @@ void liberaTabela (Equipamento* E[]){ //livera tabela e a lista de incidentes de
     }
 }
 
-void ColocaInciEqui (Lista *L, int codInci){
+void ColocaInciEqui (Lista *Lis, int codInci){
     NoLista *novo = (NoLista*)malloc(sizeof(NoLista));
     novo->ID = codInci;
     novo->prox = NULL;
-    printf("\ndentro do inserir lista");
-    NoLista *aux;
-    aux = L ->inicio;
-    while(aux!=NULL){
-        aux = aux->prox;
+    if(Lis->inicio==NULL){
+        Lis->inicio=novo;
+    }else{
+        NoLista *auxColoca = Lis->inicio;
+        while(auxColoca->prox != NULL){
+                printf("\nAndou 1 pra frente");
+            auxColoca = auxColoca->prox;
+        }
+        auxColoca->prox=novo;
     }
-    aux = novo;
-    printf("\nID aux = %d\nID novo = %d", aux->ID, novo->ID);
-    printf("\nchegou ate o final da inserção da lista");
 }
 
 
@@ -112,10 +113,10 @@ void inserirEqui (Equipamento *tabela[], int chave, DadosEqui infos){
     novo->dados.IL = CriaLista();
     novo->prox = NULL;
 
-    if(tabela[chave] == NULL){ //se a posição estiver tiver vazia vai direto
+    if(tabela[chave] == NULL){
         tabela[chave] = novo;
     }
-    else{ //se nao cria auxiliares para achar lugar correto
+    else{
         Equipamento *aux = tabela[chave];
         while(aux->prox!= NULL){
             aux = aux->prox;
@@ -138,7 +139,7 @@ void ImprimeLista(Lista *l){
 
     }else{
         while(aux != NULL){
-            printf("l->id do incidente do equipamento: %d", aux->ID);
+            printf("\nID do Incidente: %d", aux->ID);
             aux = aux->prox;
         }
     }
@@ -182,11 +183,14 @@ void InserirInciEqui(Equipamento *E[], int codEqui, int codInci){
     Equipamento *colocador = E[chave];
     printf("\nCalculou chave %d, e achou o lugar na tabela", chave);
     while(colocador!=NULL){
+            printf("\nEntrou no while do colocador");
         if(colocador->dados.CodEqui == codEqui){
            ColocaInciEqui(colocador->dados.IL, codInci);
         }
         colocador = colocador->prox;
     }
+    printf("\nVoltou para o inserir incidente equi");
+    ImprimeEqui(E, codEqui);
 }
 
 void ApagaInciEqui(Equipamento *E[], int codEqui, int codInci){
