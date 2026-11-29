@@ -28,7 +28,6 @@ void ImprimirFolha(Incidente folha){
     printf("\nID: %d\nEquipamento: %d\nGravidade: %d\n\n", folha.NumIden, folha.CodEqui, folha.Grave);
 }
 
-//Percorrer IN-ORDER
 void ImprimirArv(NoArv *no) {
     if (no != NULL) {
         ImprimirArv(no->esq);
@@ -37,7 +36,6 @@ void ImprimirArv(NoArv *no) {
     }
 }
 
-// Inserir incidente
 NoArv* Aux_insere(NoArv *no, Incidente incidente){
     int flag;
     NoArv *Pai;
@@ -150,8 +148,8 @@ NoArv *BuscarArv (NoArv *no, int numID){
     return no;
 }
 
-void ImprimirInci (NoArv *no, int numID) {
-    no = BuscarArv(no, numID);
+void ImprimirInci (Arv* a, int numID) {
+    NoArv *no = BuscarArv(a->raiz, numID);
     if (no != NULL) {
         printf("\nID: %d", no->info.NumIden);
         printf("\nCódigo: %d", no->info.CodEqui);

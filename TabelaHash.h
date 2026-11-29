@@ -5,6 +5,7 @@
 #define M 47
 
 typedef struct incidente Incidente;
+typedef struct noArvore NoArv;
 typedef struct arvore Arv;
 
 typedef struct noLista{
@@ -28,6 +29,7 @@ typedef struct equipamento{
 }Equipamento;
 
 struct arvore* RemovInci(Arv *a, int numID, Equipamento *E[]);
+void ImprimirInci (Arv *a, int numID);
 
 int CalculaChave (int cod){
 
@@ -125,7 +127,7 @@ void inserirEqui (Equipamento *tabela[], int chave, DadosEqui infos){
     }
 }
 
-void ImprimeLista(Lista *l){
+void ImprimeLista(Lista *l, Arv *a){
     printf("\n\nImprimir Lista Incidentes");
     NoLista* aux;
     aux = l->inicio;
@@ -134,25 +136,26 @@ void ImprimeLista(Lista *l){
 
     }else{
         while(aux != NULL){
-            printf("\nID do Incidente: %d", aux->ID);
+            ImprimirInci(a, aux->ID);
+            printf("\n");
             aux = aux->prox;
         }
     }
 }
 
-void ImprimePorCod (DadosEqui infos){
+void ImprimePorCod (DadosEqui infos, Arv *a){
  printf("\nImprime dados do Equipamento");
  printf("\nCódigo do Equipamento: %d", infos.CodEqui);
  printf("\nNome do Equipamento: %s", infos.NomeEqui);
- ImprimeLista(infos.IL);
+ ImprimeLista(infos.IL, a);
 }
 
-void ImprimeEqui (Equipamento *E[], int cod){
+void ImprimeEqui (Equipamento *E[], int cod, Arv *a){
     int chave = CalculaChave(cod);
     Equipamento *aux = E[chave];
     while(aux != NULL){
         if(aux->dados.CodEqui == cod){
-            ImprimePorCod(aux->dados);
+            ImprimePorCod(aux->dados, a);
         }
         aux = aux->prox;
     }
@@ -163,7 +166,6 @@ int ExisteEqui (Equipamento *E[], int chave, int cod){
     while(aux != NULL){
         if(aux->dados.CodEqui == cod){
             printf("\nExiste um equipamento com esse código\n");
-            ImprimePorCod(aux->dados);
             return 0;
         }
         aux = aux->prox;
@@ -172,7 +174,7 @@ int ExisteEqui (Equipamento *E[], int chave, int cod){
     return 1;
 }
 
-void InserirInciEqui(Equipamento *E[], int codEqui, int codInci){
+void InserirInciEqui(Equipamento *E[], int codEqui, int codInci, Arv *a){
     int chave = CalculaChave(codEqui);
     Equipamento *colocador = E[chave];
     while(colocador!=NULL){
@@ -181,7 +183,7 @@ void InserirInciEqui(Equipamento *E[], int codEqui, int codInci){
         }
         colocador = colocador->prox;
     }
-    ImprimeEqui(E, codEqui);
+    ImprimeEqui(E, codEqui, a);
 }
 
 void ApagaInciEqui(Equipamento *E[], int codEqui, int codInci){
