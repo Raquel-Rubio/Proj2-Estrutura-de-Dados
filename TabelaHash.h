@@ -166,12 +166,12 @@ int ExisteEqui (Equipamento *E[], int chave, int cod){
     while(aux != NULL){
         if(aux->dados.CodEqui == cod){
             printf("\nExiste um equipamento com esse código\n");
-            return 0;
+            return 1;
         }
         aux = aux->prox;
     }
     printf("\nCódigo não está associado a nenhum equipamento\n");
-    return 1;
+    return 0;
 }
 
 void InserirInciEqui(Equipamento *E[], int codEqui, int codInci, Arv *a){

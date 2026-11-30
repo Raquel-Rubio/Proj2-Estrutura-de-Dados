@@ -54,7 +54,7 @@ int main(){
                 do{
                 extra = VerificaID();
                 chave = CalculaChave(extra);
-                }while(!ExisteEqui(Hash, chave, extra));
+                }while(ExisteEqui(Hash, chave, extra));
                 aux->dados.CodEqui = extra;
 
                 printf("\nInsira o Nome do Equipamento:   ");
@@ -94,7 +94,7 @@ int main(){
                 do{
                 caso2 = VerificaID();
                 chave2 = CalculaChave(caso2);
-                }while(ExisteEqui(Hash, chave2, caso2));
+                }while(!ExisteEqui(Hash, chave2, caso2));
                 aux2->info.CodEqui = caso2;
 
                 do{
@@ -128,7 +128,7 @@ int main(){
                 do{
                 cod = VerificaID();
                 chave3 = CalculaChave(cod);
-                }while(ExisteEqui(Hash, chave3, cod));
+                }while(!ExisteEqui(Hash, chave3, cod));
 
                 ImprimeEqui(Hash, cod, Arvore);
                 printf("\n");
@@ -180,7 +180,7 @@ int main(){
                 do{
                 caso6 = VerificaID();
                 chave6 = CalculaChave(caso6);
-                }while(ExisteEqui(Hash, chave6, caso6));
+                }while(!ExisteEqui(Hash, chave6, caso6));
 
                 RemoveEqui(Hash, chave6, caso6, Arvore);
                 printf("\n");
